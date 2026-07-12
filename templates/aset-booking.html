@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resource Booking</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="asset-registration.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-cube"></i>
+        <h2>AssetFlow</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+        <li>
+            <i class="fa-solid fa-box"></i>
+            Asset Registration
+        </li>
+
+        <li class="active">
+            <i class="fa-solid fa-calendar-check"></i>
+            Resource Booking
+        </li>
+
+        <li>
+            <i class="fa-solid fa-users"></i>
+            Employees
+        </li>
+
+        <li>
+            <i class="fa-solid fa-building"></i>
+            Departments
+        </li>
+
+        <li>
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Maintenance
+        </li>
+
+        <li>
+            <i class="fa-solid fa-chart-column"></i>
+            Reports
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div class="title">
+
+<h1>Resource Booking</h1>
+
+<p>Reserve company resources quickly and efficiently.</p>
+
+</div>
+
+<div class="profile">
+
+<i class="fa-regular fa-bell"></i>
+
+<div class="user">
+
+<img src="https://i.pravatar.cc/50">
+
+<div>
+
+<h4>Admin</h4>
+
+<span>Asset Manager</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Booking Details
+
+</h2>
+
+<form class="asset-form">
+
+<div class="input-box">
+
+<label>Booking ID</label>
+
+<input type="text" value="BK-0001" readonly>
+
+</div>
+
+<div class="input-box">
+
+<label>Employee Name</label>
+
+<input type="text" placeholder="Enter Employee Name">
+
+</div>
+
+<div class="input-box">
+
+<label>Department</label>
+
+<select>
+
+<option>IT</option>
+
+<option>HR</option>
+
+<option>Finance</option>
+
+<option>Marketing</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Resource Type</label>
+
+<select>
+
+<option>Meeting Room</option>
+
+<option>Laptop</option>
+
+<option>Projector</option>
+
+<option>Company Vehicle</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Resource Name</label>
+
+<input type="text" placeholder="Meeting Room A">
+
+</div>
+
+<div class="input-box">
+
+<label>Booking Date</label>
+
+<input type="date">
+
+</div>
+
+<div class="input-box">
+
+<label>Start Time</label>
+
+<input type="time">
+
+</div>
+
+<div class="input-box">
+
+<label>End Time</label>
+
+<input type="time">
+
+</div>
+
+<div class="input-box">
+
+<label>Priority</label>
+
+<select>
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Status</label>
+
+<select>
+
+<option>Pending</option>
+
+<option>Approved</option>
+
+<option>Rejected</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Purpose</label>
+
+<input type="text" placeholder="Team Meeting">
+
+</div>
+
+<div class="input-box">
+
+<label>Requested By</label>
+
+<input type="text" placeholder="Employee ID">
+
+</div>
+
+<div class="description">
+
+<label>Additional Notes</label>
+
+<textarea rows="5" placeholder="Enter booking details..."></textarea>
+
+</div>
+
+<div class="buttons">
+
+<button type="reset" class="reset">
+
+Reset
+
+</button>
+
+<button type="submit" class="register">
+
+Book Resource
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

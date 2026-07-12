@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | AssetFlow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/asset-register.css') }}">
+</head>
+<body class="dashboard-body">
+
+  <div class="dash-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="40" height="40" rx="10" fill="url(#logoGrad2)"/>
+            <path d="M14 30V18l10-6 10 6v12l-10 6-10-6Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 18l10 6 10-6" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 24v12" stroke="#fff" stroke-width="2.2"/>
+            <defs>
+              <linearGradient id="logoGrad2" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6"/><stop offset="1" stop-color="#1E40AF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="sidebar-brand-text">AssetFlow</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <a href="dashboard.html" class="nav-link active">
+          <span class="nav-icon" aria-hidden="true">▦</span> <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">💻</span> <span class="nav-text">Assets</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">📅</span> <span class="nav-text">Bookings</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">🛠️</span> <span class="nav-text">Maintenance</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">📊</span> <span class="nav-text">Reports</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">👥</span> <span class="nav-text">Users &amp; Roles</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">⚙️</span> <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <a href="index.html" class="sidebar-logout">
+        <span class="nav-icon" aria-hidden="true">↩️</span> <span class="nav-text">Sign Out</span>
+      </a>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="dash-main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input type="search" aria-label="Search assets, resources, or bookings" placeholder="Search assets, resources, bookings…">
+        </div>
+
+        <div class="topbar-actions">
+          <div class="notif-wrap" tabindex="0">
+            <button class="icon-btn" aria-label="Notifications" type="button">🔔<span class="badge">3</span></button>
+            <div class="dropdown-panel notif-dropdown">
+              <h3 class="dropdown-title">Notifications</h3>
+              <ul class="notif-list">
+                <li>
+                  <span class="notif-dot amber" aria-hidden="true"></span>
+                  <div>
+                    <p>Maintenance due for <strong>3 laptops</strong> this week.</p>
+                    <span class="notif-time">30 minutes ago</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="notif-dot green" aria-hidden="true"></span>
+                  <div>
+                    <p><strong>Conference Room B</strong> booking confirmed.</p>
+                    <span class="notif-time">2 hours ago</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="notif-dot blue" aria-hidden="true"></span>
+                  <div>
+                    <p>New audit report is ready to review.</p>
+                    <span class="notif-time">Yesterday</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topbar-profile" tabindex="0">
+            <div class="avatar" aria-hidden="true">AC</div>
+            <div class="profile-meta">
+              <span class="profile-name">Akshaya C R</span>
+              <span class="profile-role">Administrator</span>
+            </div>
+            <div class="dropdown-panel profile-dropdown">
+              <a href="#" class="dropdown-item">👤 My Profile</a>
+              <a href="#" class="dropdown-item">⚙️ Account Settings</a>
+              <a href="#" class="dropdown-item">❓ Help &amp; Support</a>
+              <a href="index.html" class="dropdown-item dropdown-danger">↩️ Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page heading -->
+      <div class="page-heading">
+        <div>
+          <h1>Welcome back, Akshaya 👋</h1>
+          <p>Here's what's happening across your organization today.</p>
+        </div>
+        <a href="#add-asset-modal" class="btn-primary">+ Add New Asset</a>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stat-grid" aria-label="Key metrics">
+        <div class="stat-card">
+          <div class="stat-icon blue">💻</div>
+          <div class="stat-info">
+            <span class="stat-value">1,284</span>
+            <span class="stat-label">Total Assets</span>
+          </div>
+          <span class="stat-delta up">+4.2%</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">📅</div>
+          <div class="stat-info">
+            <span class="stat-value">86</span>
+            <span class="stat-label">Active Bookings</span>
+          </div>
+          <span class="stat-delta up">+12%</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">🛠️</div>
+          <div class="stat-info">
+            <span class="stat-value">14</span>
+            <span class="stat-label">Pending Maintenance</span>
+          </div>
+          <span class="stat-delta down">-3.1%</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">📊</div>
+          <div class="stat-info">
+            <span class="stat-value">92%</span>
+            <span class="stat-label">Utilization Rate</span>
+          </div>
+          <span class="stat-delta up">+1.8%</span>
+        </div>
+      </section>
+
+      <!-- Content grid: table + side panels -->
+      <section class="content-grid">
+
+        <!-- Recent activity table -->
+        <div class="panel table-panel">
+          <div class="panel-header">
+            <h2>Recent Asset Activity</h2>
+            <a href="#" class="panel-link">View All</a>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Asset</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Assigned To</th>
+                  <th scope="col">Last Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ThinkPad X1 Carbon</td>
+                  <td>Laptop</td>
+                  <td><span class="status status-active">In Use</span></td>
+                  <td>Priya Sharma</td>
+                  <td>2 hours ago</td>
+                </tr>
+                <tr>
+                  <td>Herman Miller Aeron</td>
+                  <td>Furniture</td>
+                  <td><span class="status status-available">Available</span></td>
+                  <td>—</td>
+                  <td>1 day ago</td>
+                </tr>
+                <tr>
+                  <td>Conference Room B</td>
+                  <td>Meeting Room</td>
+                  <td><span class="status status-booked">Booked</span></td>
+                  <td>Engineering Team</td>
+                  <td>4 hours ago</td>
+                </tr>
+                <tr>
+                  <td>HP LaserJet Pro</td>
+                  <td>Printer</td>
+                  <td><span class="status status-maintenance">Maintenance</span></td>
+                  <td>Facilities</td>
+                  <td>Yesterday</td>
+                </tr>
+                <tr>
+                  <td>Forklift Unit #4</td>
+                  <td>Warehouse Equipment</td>
+                  <td><span class="status status-active">In Use</span></td>
+                  <td>Warehouse Team</td>
+                  <td>3 days ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Side column -->
+        <div class="side-column">
+
+          <!-- Quick actions -->
+          <div class="panel">
+            <div class="panel-header"><h2>Quick Actions</h2></div>
+            <div class="quick-actions">
+              <a href="#add-asset-modal" class="quick-action">📦<span>Add Asset</span></a>
+              <a href="#new-booking-modal" class="quick-action">📅<span>New Booking</span></a>
+              <a href="#log-maintenance-modal" class="quick-action">🛠️<span>Log Maintenance</span></a>
+              <a href="#" class="quick-action">📊<span>Generate Report</span></a>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="panel">
+            <div class="panel-header"><h2>Notifications</h2></div>
+            <ul class="notif-list">
+              <li>
+                <span class="notif-dot amber" aria-hidden="true"></span>
+                <div>
+                  <p>Maintenance due for <strong>3 laptops</strong> this week.</p>
+                  <span class="notif-time">30 minutes ago</span>
+                </div>
+              </li>
+              <li>
+                <span class="notif-dot green" aria-hidden="true"></span>
+                <div>
+                  <p><strong>Conference Room B</strong> booking confirmed.</p>
+                  <span class="notif-time">2 hours ago</span>
+                </div>
+              </li>
+              <li>
+                <span class="notif-dot blue" aria-hidden="true"></span>
+                <div>
+                  <p>New audit report is ready to review.</p>
+                  <span class="notif-time">Yesterday</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODALS (CSS-only, opened via URL #hash / :target — no JS)
+       Note: this is a static prototype with no backend, so submitted
+       data will not be saved or appear in the table after closing.
+       ============================================================ -->
+
+  <!-- ---------- Add New Asset ---------- -->
+  <div class="modal-overlay" id="add-asset-modal">
+    <div class="modal-box" role="dialog" aria-labelledby="add-asset-title">
+      <div class="modal-header">
+        <h2 id="add-asset-title">Add New Asset</h2>
+        <a href="dashboard.html" class="modal-close" aria-label="Close">&times;</a>
+      </div>
+
+      <form class="modal-form" action="dashboard.html" method="get">
+        <div class="input-group">
+          <label for="asset-name">Asset Name</label>
+          <div class="input-field">
+            <input type="text" id="asset-name" name="asset-name" placeholder="e.g. Dell XPS 15" required>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <div class="input-group">
+            <label for="asset-category">Category</label>
+            <div class="input-field">
+              <select id="asset-category" name="asset-category">
+                <option>Laptop</option>
+                <option>Furniture</option>
+                <option>Meeting Room</option>
+                <option>Printer</option>
+                <option>Warehouse Equipment</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="asset-status">Status</label>
+            <div class="input-field">
+              <select id="asset-status" name="asset-status">
+                <option>Available</option>
+                <option>In Use</option>
+                <option>Booked</option>
+                <option>Maintenance</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="asset-assignee">Assign To (optional)</label>
+          <div class="input-field">
+            <input type="text" id="asset-assignee" name="asset-assignee" placeholder="e.g. Priya Sharma">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="asset-notes">Notes</label>
+          <div class="input-field">
+            <textarea id="asset-notes" name="asset-notes" rows="3" placeholder="Any extra details about this asset…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="dashboard.html" class="btn-secondary">Cancel</a>
+          <button type="submit" class="btn-primary">Save Asset</button>
+        </div>
+
+        <p class="modal-note">This is a static prototype — saved assets won't appear in the table without a backend.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ---------- New Booking ---------- -->
+  <div class="modal-overlay" id="new-booking-modal">
+    <div class="modal-box" role="dialog" aria-labelledby="new-booking-title">
+      <div class="modal-header">
+        <h2 id="new-booking-title">New Booking</h2>
+        <a href="dashboard.html" class="modal-close" aria-label="Close">&times;</a>
+      </div>
+
+      <form class="modal-form" action="dashboard.html" method="get">
+        <div class="input-group">
+          <label for="booking-resource">Resource</label>
+          <div class="input-field">
+            <select id="booking-resource" name="booking-resource">
+              <option>Conference Room A</option>
+              <option>Conference Room B</option>
+              <option>Projector Unit 2</option>
+              <option>Company Vehicle #3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <div class="input-group">
+            <label for="booking-date">Date</label>
+            <div class="input-field">
+              <input type="date" id="booking-date" name="booking-date">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="booking-time">Time</label>
+            <div class="input-field">
+              <input type="time" id="booking-time" name="booking-time">
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="booking-purpose">Purpose</label>
+          <div class="input-field">
+            <input type="text" id="booking-purpose" name="booking-purpose" placeholder="e.g. Sprint planning">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="dashboard.html" class="btn-secondary">Cancel</a>
+          <button type="submit" class="btn-primary">Confirm Booking</button>
+        </div>
+
+        <p class="modal-note">This is a static prototype — bookings won't be saved without a backend.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ---------- Log Maintenance ---------- -->
+  <div class="modal-overlay" id="log-maintenance-modal">
+    <div class="modal-box" role="dialog" aria-labelledby="log-maintenance-title">
+      <div class="modal-header">
+        <h2 id="log-maintenance-title">Log Maintenance</h2>
+        <a href="dashboard.html" class="modal-close" aria-label="Close">&times;</a>
+      </div>
+
+      <form class="modal-form" action="dashboard.html" method="get">
+        <div class="input-group">
+          <label for="maint-asset">Asset</label>
+          <div class="input-field">
+            <input type="text" id="maint-asset" name="maint-asset" placeholder="e.g. HP LaserJet Pro">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="maint-issue">Issue Description</label>
+          <div class="input-field">
+            <textarea id="maint-issue" name="maint-issue" rows="3" placeholder="Describe the issue or task…"></textarea>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="maint-priority">Priority</label>
+          <div class="input-field">
+            <select id="maint-priority" name="maint-priority">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="dashboard.html" class="btn-secondary">Cancel</a>
+          <button type="submit" class="btn-primary">Log Issue</button>
+        </div>
+
+        <p class="modal-note">This is a static prototype — maintenance logs won't be saved without a backend.</p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

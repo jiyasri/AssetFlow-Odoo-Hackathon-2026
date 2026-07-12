@@ -1,0 +1,268 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <title>Organization Setup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/asset-dep.css') }}">
+</head>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+.tabs{
+    display:flex;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:#ddd;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.tab-btn.active{
+    background:#007bff;
+    color:white;
+}
+
+.tab-content{
+    display:none;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+form{
+    margin-top:20px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th,td{
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+<script src="script.js"></script>
+<div class="container">
+
+<h2>Organization Setup </h2>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab('dept')">Department Management</button>
+
+<button class="tab-btn" onclick="showTab('category')">Asset Category</button>
+
+<button class="tab-btn" onclick="showTab('employee')">Employee Directory</button>
+</div>
+
+<!-- Department -->
+
+<div id="dept" class="tab-content active">
+
+<h3>Department Management</h3>
+
+<form>
+
+<input type="text" placeholder="Department Name">
+
+<input type="text" placeholder="Department Head">
+
+<select>
+<option>Parent Department</option>
+<option>HR</option>
+<option>Finance</option>
+<option>IT</option>
+</select>
+
+<select>
+<option>Active</option>
+<option>Inactive</option>
+</select>
+
+<button>Add Department</button>
+
+</form>
+
+<table>
+<tr>
+<th>Department</th>
+<th>Head</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>IT</td>
+<td>John</td>
+<td>Active</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- Asset Category -->
+
+<div id="category" class="tab-content">
+
+<h3>Asset Category Management</h3>
+
+<form>
+
+<input type="text" placeholder="Category Name">
+
+<input type="text" placeholder="Warranty Period">
+
+<button>Add Category</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Category</th>
+<th>Warranty</th>
+</tr>
+
+<tr>
+<td>Electronics</td>
+<td>2 Years</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- Employee -->
+
+<div id="employee" class="tab-content">
+
+<h3>Employee Directory</h3>
+
+<form>
+
+<input type="text" placeholder="Employee Name">
+
+<input type="email" placeholder="Email">
+
+<select>
+<option>Department</option>
+<option>IT</option>
+<option>HR</option>
+<option>Finance</option>
+</select>
+
+<select>
+<option>Role</option>
+<option>Employee</option>
+<option>Department Head</option>
+<option>Asset Manager</option>
+</select>
+
+<select>
+<option>Active</option>
+<option>Inactive</option>
+</select>
+
+<button>Add Employee</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Role</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Hari</td>
+<td>hari@gmail.com</td>
+<td>IT</td>
+<td>Asset Manager</td>
+<td>Active</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function showTab(tab){
+
+let tabs=document.querySelectorAll(".tab-content");
+let buttons=document.querySelectorAll(".tab-btn");
+
+tabs.forEach(t=>t.classList.remove("active"));
+buttons.forEach(b=>b.classList.remove("active"));
+
+document.getElementById(tab).classList.add("active");
+event.target.classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
